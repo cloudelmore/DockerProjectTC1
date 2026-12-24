@@ -3,7 +3,8 @@ pipeline {
 
     environment {
         AWS_REGION       = 'us-east-1'
-        REGISTRY         = '035074950748.dkr.ecr.us-east-1.amazonaws.com'
+        // AWS_ACCOUNT_ID is a global environment variable set in Jenkins
+        REGISTRY         = "${env.AWS_ACCOUNT_ID}.dkr.ecr.us-east-1.amazonaws.com"
         FRONTEND_REPO    = "${REGISTRY}/tc1-frontend"
         BACKEND_REPO     = "${REGISTRY}/tc1-backend"
         CLUSTER          = 'tc1-cluster'
