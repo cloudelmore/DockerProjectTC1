@@ -7,11 +7,9 @@ A React frontend and an Express backend, containerized with Docker and deployed 
 
 Both services auto scale between 1 and 4 tasks at 50% average CPU, verified with a load test.
 
-| | |
-|---|---|
-| **Application** | http://tc1-alb-204306667.us-east-1.elb.amazonaws.com |
-| **Jenkins** | http://3.94.174.91:8080 (login provided in the submission form) |
-| **Region** | us-east-1 |
+> **Credit:** The React and Express app is starter code from a public DevOps challenge (original commits by Daniel Luh, 2021). I built the containers, AWS infrastructure and deployment pipelines, and made small configuration changes to the app.
+
+**Status:** This was a lab in `us-east-1`. I tore it down after testing, so there is no live site. The screenshots below show it running.
 
 ![App running on AWS](docs/screenshots/9.6-app-after-actions-deploy.png)
 
@@ -283,6 +281,8 @@ Plugins: the suggested set, plus Pipeline: Stage View.
 | Post | `docker image prune -f` to keep the Jenkins disk from filling |
 
 The job is a **Pipeline from SCM** on `*/main` with **GitHub hook trigger for GITScm polling**. A GitHub webhook posts to `http://<jenkins>:8080/github-webhook/` on every push.
+
+Before the first run, set `AWS_ACCOUNT_ID` in Jenkins under **Manage Jenkins > System > Global properties > Environment variables**. The pipeline uses it to build the ECR address.
 
 ![Stages](docs/screenshots/6.1-jenkins-stages-graph.png)
 
